@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  Trang chuyển tiếp đăng nhập TikTok cho Sổ Kênh.
+  TikTok chỉ cho trả mã đăng nhập về địa chỉ https, còn Sổ Kênh chạy ở http://localhost trên máy bạn.
+  Trang này (đặt trên GitHub Pages) chỉ làm một việc: đưa nguyên mã + state về Sổ Kênh trên CHÍNH máy đang mở trang.
+  Không lưu, không gửi đi đâu khác. Chỉ chấp nhận http://localhost hoặc http://127.0.0.1.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sổ Kênh — đang quay về</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;background:#FFFCF0;color:#100F0F;max-width:560px;margin:80px auto;padding:0 24px}code{font-size:13px}</style>
+</head>
+<body>
+<p id="msg">Đang đưa bạn về Sổ Kênh…</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var state = q.get("state") || "";
+  var dot = state.lastIndexOf(".");
+  var base = "";
+  try {
+    var b = state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/");
+    base = atob(b + "===".slice((b.length + 3) % 4));
+  } catch (e) { base = ""; }
+  if (dot < 1 || !/^http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?$/.test(base)) {
+    document.getElementById("msg").textContent = "Liên kết không hợp lệ. Mở Sổ Kênh và bấm Kết nối TikTok lại.";
+    return;
+  }
+  location.replace(base + "/api/ket-noi/tiktok/callback" + location.search);
+})();
+</script>
+</body>
+</html>
