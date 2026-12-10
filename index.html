@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
   Trang chuyển tiếp đăng nhập TikTok cho Sổ Kênh.
-  TikTok chỉ cho trả mã đăng nhập về địa chỉ https, còn Sổ Kênh chạy ở http://localhost trên máy bạn.
-  Trang này (đặt trên GitHub Pages) chỉ làm một việc: đưa nguyên mã + state về Sổ Kênh trên CHÍNH máy đang mở trang.
-  Không lưu, không gửi đi đâu khác. Chỉ chấp nhận http://localhost hoặc http://127.0.0.1.
+  TikTok chỉ cho trả mã đăng nhập về MỘT địa chỉ đăng ký sẵn, còn Sổ Kênh có thể chạy ở http://localhost hoặc ở địa chỉ https riêng (Tailscale Funnel).
+  Trang này (đặt trên GitHub Pages) chỉ làm một việc: đưa nguyên mã + state về Sổ Kênh.
+  Không lưu, không gửi đi đâu khác. Chỉ chấp nhận http://localhost, http://127.0.0.1 hoặc đúng các địa chỉ trong SO_KENH bên dưới.
 -->
 <html lang="vi">
 <head>
@@ -17,6 +17,8 @@
 <p id="msg">Đang đưa bạn về Sổ Kênh…</p>
 <script>
 (function () {
+  // Địa chỉ https của Sổ Kênh khi mở ra Internet — đúng từng chữ, không có dấu / ở cuối
+  var SO_KENH = ["https://admin-pc.taile4a5c3.ts.net:8443"];
   var q = new URLSearchParams(location.search);
   var state = q.get("state") || "";
   var dot = state.lastIndexOf(".");
@@ -25,7 +27,8 @@
     var b = state.slice(dot + 1).replace(/-/g, "+").replace(/_/g, "/");
     base = atob(b + "===".slice((b.length + 3) % 4));
   } catch (e) { base = ""; }
-  if (dot < 1 || !/^http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?$/.test(base)) {
+  var ok = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?$/.test(base) || SO_KENH.indexOf(base) >= 0;
+  if (dot < 1 || !ok) {
     document.getElementById("msg").textContent = "Liên kết không hợp lệ. Mở Sổ Kênh và bấm Kết nối TikTok lại.";
     return;
   }
