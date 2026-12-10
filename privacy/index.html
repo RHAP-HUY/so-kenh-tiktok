@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Chính sách quyền riêng tư Sổ Kênh (Privacy Policy URL khai báo với TikTok). Phải khớp đúng cách Sổ Kênh lưu dữ liệu. -->
+<!-- Chính sách quyền riêng tư Sổ Kênh (Privacy Policy URL khai báo với TikTok, Google, YouTube). Phải khớp đúng cách Sổ Kênh lưu dữ liệu.
+     Mục "YouTube API Services" là bắt buộc theo Chính sách dành cho nhà phát triển YouTube (III.A) — không xoá. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,45 +10,72 @@
 body{font:16px/1.6 system-ui,sans-serif;background:#FFFCF0;color:#100F0F;max-width:720px;margin:56px auto;padding:0 24px}
 h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 6px}.muted{color:#6F6E69}a{color:#205EA6}
 li{margin:4px 0}footer{margin-top:48px;padding-top:16px;border-top:1px solid #E6E4D9;color:#6F6E69;font-size:14px}
+.yt{border-left:3px solid #AF3029;padding:2px 0 2px 16px;margin:28px 0}.yt h2{margin-top:0}
 </style>
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: December 8, 2026</p>
+<p class="muted">Last updated: December 10, 2026</p>
 
-<p>So Kenh ("the app") helps creators manage their own Facebook Pages, YouTube channels and TikTok accounts. This policy explains what data the app uses and where it is kept.</p>
+<p>So Kenh ("the app", "we") helps creators and their teams manage their own Facebook Pages, YouTube channels and TikTok accounts. This policy explains what data the app collects, how it is used, where it is kept and how you can delete it.</p>
+
+<div class="yt">
+<h2>YouTube API Services</h2>
+<p>So Kenh uses <b>YouTube API Services</b> to show statistics for the YouTube channels you connect, read and reply to comments on your own videos, and upload videos you choose to your own channels.</p>
+<ul>
+  <li>By connecting a YouTube channel you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</li>
+  <li>Data received through YouTube API Services is also covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li>You can revoke So Kenh's access to your YouTube / Google account at any time on the <a href="https://security.google.com/settings/security/permissions">Google security settings page</a>, or with the "Disconnect" button in the app.</li>
+</ul>
+</div>
+
+<h2>Your So Kenh account</h2>
+<p>To use the app you create an account with an email and password, or sign in with Google. For Google sign-in we only request your name, email address and profile picture (openid, email, profile). Passwords are stored only as a salted hash (scrypt). A session cookie keeps you signed in; it is used only for that purpose. We do not use advertising or tracking cookies.</p>
+
+<h2>Data we receive from YouTube (Google)</h2>
+<p>Only after you connect a channel with Google sign-in and approve access (scopes <code>youtube.force-ssl</code> and <code>yt-analytics.readonly</code>), the app receives and stores:</p>
+<ul>
+  <li><b>Channel information</b>: channel ID, name, subscriber, view and video counts — to show your channel's growth.</li>
+  <li><b>Your videos</b>: video IDs, titles, publish dates, duration, view, like and comment counts, and daily views from YouTube Analytics — to show how each video performs.</li>
+  <li><b>Comments on your videos</b>: comment text, author name and time — so you can read and reply to them in the app. Replies are posted only when you write and send them.</li>
+  <li><b>Uploads</b>: the app uploads the video file, title, description and schedule you chose to your own channel.</li>
+</ul>
+<p>Stored YouTube data is refreshed automatically (statistics every hour, comments every few minutes) while the channel stays connected.</p>
+
+<h2>Data we receive from Facebook and TikTok</h2>
+<ul>
+  <li><b>Facebook Pages</b>: page name, follower count, video views and watch time, comments and Messenger messages of the Pages you connect — to show statistics, let you reply, and post videos you choose.</li>
+  <li><b>TikTok</b> (user.info.basic, user.info.profile, user.info.stats, video.list, video.upload, video.publish): your open ID, display name, avatar, username, follower/like/video counts and your public videos with their statistics — to show performance and post the videos you selected, with the caption and settings you chose (who can view it, comments, Duet, Stitch, content disclosure).</li>
+</ul>
+
+<h2>How we use and share data</h2>
+<ul>
+  <li>Data is used only to provide the features above to you. It is not sold, not used for advertising and not shared with third parties.</li>
+  <li>If you invite team members to a channel set, they can see that channel set's data with the role you choose (view, reply, or post). You can remove them at any time.</li>
+  <li>Data from one user's connected accounts is never shown to other users unless that user invites them.</li>
+</ul>
 
 <h2>Where your data is stored</h2>
-<p>The app runs on your own computer. All data it collects is stored in a local database on that computer. It is not sent to servers run by the developer, and it is not sold or shared with anyone.</p>
-
-<h2>Data we receive from TikTok</h2>
-<p>Only after you sign in with TikTok and approve access, the app receives:</p>
-<ul>
-  <li><b>Basic profile</b> (user.info.basic, user.info.profile): your open ID, display name, avatar, username and profile link — to show which account is connected and which account a video will be posted to.</li>
-  <li><b>Account statistics</b> (user.info.stats): follower, following, likes and video counts — to show your channel's growth.</li>
-  <li><b>Your videos</b> (video.list): your public videos and their view, like and comment counts — to show how each video performs.</li>
-  <li><b>Posting</b> (video.upload, video.publish): the app uploads the video file you selected, with the caption and settings you chose (who can view it, comments, Duet, Stitch, content disclosure), to your own TikTok account.</li>
-</ul>
-<p>Similar data is received from Facebook and YouTube when you connect those accounts.</p>
+<p>The app runs on a computer operated by the developer and is reached over HTTPS. All data is stored in a database on that computer, with a daily backup kept for 14 days. It is not sent to any other server except the official APIs of YouTube, Facebook and TikTok when the app calls them for you.</p>
 
 <h2>Access tokens</h2>
-<p>Access and refresh tokens are encrypted (AES-256-GCM) before being saved on your computer, and are only used to call the platform's official API on your behalf. The app never asks for or stores your passwords, two-factor codes or login cookies.</p>
+<p>Access and refresh tokens are encrypted (AES-256-GCM) before being saved, are never sent to your browser, and are only used to call the platform's official API for the account that granted them. The app never asks for or stores your platform passwords, two-factor codes or login cookies.</p>
 
 <h2>Videos you upload</h2>
-<p>Video files you add for posting are copied to a folder on your computer and deleted after they have been posted to every account you selected.</p>
+<p>Video files you add for posting are stored temporarily and deleted after they have been posted to every account you selected. Files not attached to any post are deleted after 24 hours.</p>
 
 <h2>Deleting your data</h2>
 <ul>
-  <li>Click "Disconnect" for an account in the app: its tokens are deleted immediately.</li>
-  <li>You can also revoke access in TikTok: Settings and privacy → Security → Apps and services permissions.</li>
-  <li>Deleting the app's data folder removes everything it has stored.</li>
+  <li>Click "Disconnect" for an account in the app: its tokens are deleted immediately and its data stops updating.</li>
+  <li>Revoke access in each platform: Google — <a href="https://security.google.com/settings/security/permissions">security settings</a>; TikTok — Settings and privacy → Security → Apps and services permissions; Facebook — Settings → Business integrations.</li>
+  <li>To delete your So Kenh account and all data stored for it, email us from your account's email address. We will delete it within 7 days.</li>
 </ul>
 
 <h2>Children</h2>
 <p>The app is not intended for anyone under 18.</p>
 
 <h2>Changes and contact</h2>
-<p>We will update this page if the way data is handled changes. Questions: <a href="mailto:tuananh2008615@gmail.com">tuananh2008615@gmail.com</a></p>
+<p>We will update this page if the way data is handled changes; the date at the top shows the latest version. Questions: <a href="mailto:tuananh2008615@gmail.com">tuananh2008615@gmail.com</a></p>
 
 <footer><a href="../about/">About So Kenh</a> · <a href="../terms/">Terms of Service</a></footer>
 </body>
